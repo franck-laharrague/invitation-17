@@ -9,6 +9,6 @@ const k=await crypto.subtle.importKey('raw',new Uint8Array(key.match(/../g).map(
 const res=await fetch('dossier.bin',{cache:'no-store'});if(!res.ok)throw Error();
 const data=new Uint8Array(await res.arrayBuffer());
 const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},k,data.slice(12));
-const f=document.createElement('iframe');f.title='L’Atelier · Présentation interactive';f.sandbox='allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads';f.srcdoc=new TextDecoder().decode(html);document.body.replaceChildren(f);
+const f=document.createElement('iframe');f.title='L’Atelier · Présentation interactive';f.sandbox='allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads';f.srcdoc=new TextDecoder().decode(html).replace('</body>', '').replace('</html>', `<script>document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';if(h.startsWith('#')){e.preventDefault();document.getElementById(h.slice(1))?.scrollIntoView()}else if(h.startsWith('https:')){a.target='_blank';a.rel='noopener noreferrer'}});<\/script></html>`);document.body.replaceChildren(f);
 }catch{el.textContent='Ouverture impossible. Vérifiez le lien complet et votre connexion, puis rechargez cette page.'}})()
 </script></html>
